@@ -1,0 +1,214 @@
+{
+  "schema": "prometeo.capabilities/v1",
+  "version": "1.0.0",
+  "status": "source-verified; browser-not-run",
+  "modules": [
+    {
+      "id": "face",
+      "name": "Rostro",
+      "model": "MediaPipe Face Landmarker",
+      "permission": "camera",
+      "entry": "runtime.html?models=face",
+      "contract": "{landmarks,worldLandmarks,blendshapes,matrices,handedness,mirroredDisplay}"
+    },
+    {
+      "id": "pose",
+      "name": "Cuerpo",
+      "model": "MediaPipe Pose Landmarker",
+      "permission": "camera",
+      "entry": "runtime.html?models=pose",
+      "contract": "{landmarks,worldLandmarks,blendshapes,matrices,handedness,mirroredDisplay}"
+    },
+    {
+      "id": "hand",
+      "name": "Manos",
+      "model": "MediaPipe Hand Landmarker",
+      "permission": "camera",
+      "entry": "runtime.html?models=hand",
+      "contract": "{landmarks,worldLandmarks,blendshapes,matrices,handedness,mirroredDisplay}"
+    },
+    {
+      "id": "depth",
+      "name": "Profundidad",
+      "model": "Depth Anything V2 Small",
+      "permission": "camera",
+      "entry": "runtime.html?models=depth",
+      "contract": "{pixels:Uint8ClampedArray,width,height,channels,relative}"
+    },
+    {
+      "id": "audio",
+      "name": "Escucha",
+      "model": "YAMNet",
+      "permission": "microphone",
+      "entry": "runtime.html?models=audio",
+      "contract": "{categories:[{label,score}]}"
+    },
+    {
+      "id": "asr",
+      "name": "Transcripción",
+      "model": "Parakeet TDT 0.6B v3",
+      "permission": "microphone",
+      "entry": "runtime.html?models=asr",
+      "contract": "{text,chunk,provisional,dropped}"
+    }
+  ],
+  "works": [
+    {
+      "id": "espejo",
+      "name": "El espejo",
+      "models": [
+        "face"
+      ],
+      "status": "prototype",
+      "note": "Rostro reactivo estilizado",
+      "entry": "index.html?work=espejo"
+    },
+    {
+      "id": "titiritero",
+      "name": "El titiritero",
+      "models": [
+        "pose"
+      ],
+      "status": "prototype",
+      "note": "Títere articulado 2D",
+      "entry": "index.html?work=titiritero"
+    },
+    {
+      "id": "hechicero",
+      "name": "El hechicero",
+      "models": [
+        "hand"
+      ],
+      "status": "prototype",
+      "note": "Partículas controladas con la mano",
+      "entry": "index.html?work=hechicero"
+    },
+    {
+      "id": "orquesta",
+      "name": "La orquesta invisible",
+      "models": [
+        "hand"
+      ],
+      "status": "prototype",
+      "note": "Sintetizador por gesto de pinza",
+      "entry": "index.html?work=orquesta"
+    },
+    {
+      "id": "escultor",
+      "name": "El escultor",
+      "models": [
+        "hand"
+      ],
+      "status": "prototype",
+      "note": "Trazo espacial por pinza, en 2D",
+      "entry": "index.html?work=escultor"
+    },
+    {
+      "id": "fotografia",
+      "name": "La fotografía viva",
+      "models": [
+        "depth"
+      ],
+      "status": "recipe",
+      "note": "Requiere imagen RGB alineada y renderer de parallax",
+      "entry": null
+    },
+    {
+      "id": "pintor",
+      "name": "El pintor de luz",
+      "models": [
+        "depth"
+      ],
+      "status": "recipe",
+      "note": "Requiere compositor de iluminación y escena RGB",
+      "entry": null
+    },
+    {
+      "id": "director",
+      "name": "El director",
+      "models": [
+        "pose",
+        "face"
+      ],
+      "status": "prototype",
+      "note": "Grabador y exportador de landmarks JSON, sin retarget 3D",
+      "entry": "index.html?work=director"
+    },
+    {
+      "id": "bailarin",
+      "name": "El bailarín",
+      "models": [
+        "pose"
+      ],
+      "status": "recipe",
+      "note": "Requiere coreografía de referencia y evaluación temporal",
+      "entry": null
+    },
+    {
+      "id": "criatura",
+      "name": "La criatura",
+      "models": [
+        "audio"
+      ],
+      "status": "prototype",
+      "note": "Personaje abstracto que reacciona a sonidos clasificados",
+      "entry": "index.html?work=criatura"
+    },
+    {
+      "id": "sonidos",
+      "name": "El mundo de los sonidos",
+      "models": [
+        "audio"
+      ],
+      "status": "prototype",
+      "note": "Paisaje visual reactivo al sonido",
+      "entry": "index.html?work=sonidos"
+    },
+    {
+      "id": "montajista",
+      "name": "El montajista",
+      "models": [
+        "asr"
+      ],
+      "status": "recipe",
+      "note": "Requiere timestamps y motor de edición audiovisual",
+      "entry": null
+    },
+    {
+      "id": "interlocutor",
+      "name": "El interlocutor",
+      "models": [
+        "asr"
+      ],
+      "status": "recipe",
+      "note": "Requiere LLM, TTS y sistema narrativo",
+      "entry": null
+    },
+    {
+      "id": "ventana",
+      "name": "La ventana",
+      "models": [
+        "depth",
+        "hand"
+      ],
+      "status": "recipe",
+      "note": "Requiere escena 3D y navegación",
+      "entry": null
+    },
+    {
+      "id": "otro-lado",
+      "name": "El otro lado",
+      "models": [
+        "face",
+        "pose",
+        "hand",
+        "depth",
+        "audio",
+        "asr"
+      ],
+      "status": "recipe",
+      "note": "Requiere dirección artística y motor narrativo",
+      "entry": null
+    }
+  ]
+}
