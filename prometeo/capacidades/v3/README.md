@@ -11,3 +11,6 @@ Only playback, pause, and horizontal swipe (arrow keys on desktop). No camera or
 CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ (head shake and hand wave; original sources). Original video credits are linked in paused state. No face identity inference.
 ## Tests
 JS parsing of gallery and depth worker; source URLs reconstructed from Wikimedia canonical filenames. Real media, visual results, remote model, Android, remote TTS NOT RUN.
+
+## Interaction regression tests
+9/9 V8 tests with mocked DOM: start, video source, play label, slide navigation, keyboard, swipe, cancel during model loading, ASR overlap merge. NOT a real browser test.
