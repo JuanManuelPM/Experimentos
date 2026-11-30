@@ -14,3 +14,10 @@ export function mount(container,{models=ids,onData=()=>{},onStatus=()=>{},onRead
  return Object.freeze({element:frame,stop,destroy(){if(disposed)return;stop();disposed=true;window.removeEventListener('message',receive);frame.remove()}});
 }
 export function mountWork(container,id,options={}){const work=recipes.find(x=>x.id===id);if(!work)throw new Error('Unknown work '+id);return mount(container,{...options,models:work.models})}
+
+/** Mount a creative prototype itself, not just its input sensors. */
+export function mountExperience(container,id){
+ const work=recipes.find(x=>x.id===id&&x.status==='prototype');if(!work)throw new Error('Experience not implemented: '+id);
+ const url=new URL('./index.html',import.meta.url);url.searchParams.set('work',id);url.searchParams.set('embed','1');
+ const frame=document.createElement('iframe');frame.title=work.name;frame.allow=[...(work.models.some(x=>['face','pose','hand','depth'].includes(x))?['camera']:[]),...(work.models.some(x=>['audio','asr'].includes(x))?['microphone']:[])].join('; ');frame.style.cssText='width:100%;height:100%;min-height:360px;border:0;display:block;background:#080808';frame.src=url.href;container.appendChild(frame);return Object.freeze({element:frame,destroy(){frame.remove()}});
+}
