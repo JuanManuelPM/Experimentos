@@ -1,0 +1,6 @@
+# PROMETEO · Encuentro V6
+Una galería única: https://juanmanuelpm.github.io/Experimentos/prometeo/capacidades/v6/
+Punto 2: primera escena Encuentro: mismo avatar VRM, clip facial reproducible, transición a narración IA al finalizar el clip. La voz usa endpoint histórico Strategy de V5; V5 QA falló y no se identificó aún la causa exacta. No se afirma que sea el último backend WalkieChat ni que funcione. No hay fallback simulado. 
+Otras escenas: esfera y partículas tridimensionales controladas por mano real; retarget aproximado de brazos/piernas a VRM usando landmarks; nube de puntos RGB/profundidad relativa; clasificación de audio humano; ASR provisional de ese mismo audio. Las dos últimas son independientes de TTS.
+El audio de dominio público es Chamaeleon, Ejemplos castellano.ogg. HandWaveExample: NMu11er, CC BY-SA 4.0. Squat: FitnessScape, CC BY 3.0. Originales sin modificar; fuentes visibles en pausa. Modelos de hinzka/52blendshapes-for-VRoid-face, condiciones en README upstream. 
+Una sola instancia de iframe a la vez, sin cámara ni micrófono, swipe/teclado común, play/pause en cada escena. No se cambió ROOT ni V4/V5. V4 workflow 46549177027 PASS, V5 workflow 46551264785 FAIL. V6 no aprobado visualmente, pendiente de pruebas reales.
