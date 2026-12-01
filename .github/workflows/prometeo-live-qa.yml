@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [wave, face, body, palm]
+        fixture: [wave, face, body, palm, sequence]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
