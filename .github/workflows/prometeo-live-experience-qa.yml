@@ -1,0 +1,28 @@
+name: Prometeo LIVE r004 experience QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['prometeo/live/releases/*r004*','prometeo/live/experience-qa.mjs','.github/workflows/prometeo-live-experience-qa.yml']
+permissions:
+  contents: read
+jobs:
+  experience:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: bash prometeo/live/fixtures.sh mirror
+      - run: |
+          python3 -m http.server 8765 >/tmp/live-r004.log 2>&1 &
+          node prometeo/live/experience-qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-r004-evidence
+          path: prometeo/live/qa-out/
