@@ -1,0 +1,3 @@
+import {pipeline,env} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2';
+env.backends.onnx.wasm.numThreads=1;let model;
+self.onmessage=async e=>{try{model ||= await pipeline('text-to-speech','Xenova/mms-tts-spa',{device:'wasm',dtype:'q8'});const r=await model(e.data.text);const pcm=Float32Array.from(r.audio);postMessage({type:'audio',pcm:pcm.buffer,rate:r.sampling_rate},[pcm.buffer])}catch(e){postMessage({type:'error',message:String(e.message||e)})}};
