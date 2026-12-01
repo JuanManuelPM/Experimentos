@@ -14,7 +14,7 @@ if [[ "$id" == palm || "$id" == sequence ]]; then
 else
  case "$id" in
  wave) url='https://upload.wikimedia.org/wikipedia/commons/5/58/HandWaveExample.webm';;
- face) url='https://upload.wikimedia.org/wikipedia/commons/b/b9/20140529_-_Smiling.webm';;
+ face|mirror) url='https://upload.wikimedia.org/wikipedia/commons/b/b9/20140529_-_Smiling.webm';;
  body) url='https://upload.wikimedia.org/wikipedia/commons/f/f1/Jumping_Jacks-GcfADxQr0kI.webm';;
  *) exit 2;;
  esac
