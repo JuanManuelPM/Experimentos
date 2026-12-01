@@ -1,0 +1,39 @@
+name: Prometeo LIVE laboratory
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['prometeo/live/**','.github/workflows/prometeo-live-qa.yml']
+permissions:
+  contents: read
+jobs:
+  logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prometeo/live/engine.test.mjs
+  camera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [wave, face, body, palm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: bash prometeo/live/fixtures.sh ${{ matrix.fixture }}
+      - run: |
+          python3 -m http.server 8765 >/tmp/live-http.log 2>&1 &
+          node prometeo/live/browser-qa.mjs ${{ matrix.fixture }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-${{ matrix.fixture }}
+          path: prometeo/live/qa-out/
