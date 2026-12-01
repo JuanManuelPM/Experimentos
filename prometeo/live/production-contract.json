@@ -1,0 +1,232 @@
+{
+  "schema": "prometeo.production-contract/v1",
+  "rule": "A project is DONE only when every original gate has independently verified evidence and artistic review; passing an isolated test is never DONE.",
+  "states": [
+    "pending",
+    "partial",
+    "verified",
+    "failed"
+  ],
+  "projects": [
+    {
+      "id": "00",
+      "name": "PROMETEO LIVE",
+      "gates": [
+        "98/100 real intentional opens",
+        "98/100 real selections",
+        "98/100 play/pause commands",
+        "98/100 lateral navigation",
+        "8 hours actual negative video",
+        "held gestures single action",
+        "safe tracking loss",
+        "100 actual module changes",
+        "same camera track",
+        "20 consecutive updates",
+        "invalid release rejection",
+        "runtime rollback",
+        "24-hour real soak",
+        "privacy audit",
+        "shell update without manual reload",
+        "camera recovery",
+        "low light and resource budget"
+      ],
+      "verified": [
+        "held gestures single action (synthetic)",
+        "safe tracking loss (synthetic)",
+        "same camera track (browser)",
+        "invalid release rejection (mocked pointer)"
+      ],
+      "evidence": [
+        "46708118622"
+      ]
+    },
+    {
+      "id": "01",
+      "name": "MIRROR",
+      "gates": [
+        "10 expressions correctly reproduced",
+        "eyes and mouth independent",
+        "no serious deformation",
+        "latency <150 ms after model load",
+        "5-minute continuous session",
+        "VRM import",
+        "multiple quality avatars",
+        "saved personal profiles",
+        "face calibration",
+        "gaze tracking",
+        "artistic review"
+      ],
+      "verified": [],
+      "evidence": [
+        "46708458907 mirror: 51 frames, 51 matched channels; not expression accuracy"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "AIR CONTROL",
+      "gates": [
+        "10 trials per gesture",
+        "95% aggregate accuracy",
+        "5 minutes no accidental actions",
+        "no repeated commands",
+        "real play/pause",
+        "previous/next",
+        "volume",
+        "two-hand zoom",
+        "reusable command API"
+      ],
+      "verified": [
+        "no repeated commands (synthetic logic only)"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "MATTER",
+      "gates": [
+        "20 grab/release cycles",
+        "build tower",
+        "collisions",
+        "no table penetration",
+        "rotation",
+        "two-hand scaling",
+        "camera-based grab",
+        "robust physics"
+      ],
+      "verified": [],
+      "evidence": [
+        "46708458907 sequence: 3D scene load"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "ACTOR",
+      "gates": [
+        "walk",
+        "dance",
+        "squat",
+        "retarget to 3 characters",
+        "mean angular error <15 degrees",
+        "foot contact",
+        "no serious deformation",
+        "live capture",
+        "record/edit/export animation"
+      ],
+      "verified": []
+    },
+    {
+      "id": "05",
+      "name": "VOX",
+      "gates": [
+        "20 texts",
+        "Spanish pronunciation",
+        "consistent voice",
+        "happy",
+        "angry",
+        "uninterrupted playback",
+        "phoneme lip sync",
+        "audio export",
+        "original WalkieChat voice",
+        "speed/pitch/cache"
+      ],
+      "verified": []
+    },
+    {
+      "id": "06",
+      "name": "ECHO",
+      "gates": [
+        "reference transcripts",
+        "WER <10% clean audio",
+        "word timestamps",
+        "1-hour recording without loss",
+        "seek by word",
+        "speaker labels",
+        "subtitle export",
+        "shared microphone",
+        "search/edit"
+      ],
+      "verified": []
+    },
+    {
+      "id": "07",
+      "name": "PORTAL",
+      "gates": [
+        "20 images",
+        "depth order",
+        "no major holes",
+        "smooth camera",
+        "sustained render",
+        "layer separation",
+        "occlusion handling",
+        "export"
+      ],
+      "verified": []
+    },
+    {
+      "id": "08",
+      "name": "SPECTRUM",
+      "gates": [
+        "labeled sounds",
+        "rain",
+        "applause",
+        "music",
+        "speech",
+        "bark",
+        "silence",
+        "85% classification accuracy",
+        "correct visual reactions",
+        "live microphone"
+      ],
+      "verified": []
+    },
+    {
+      "id": "09",
+      "name": "ORCHESTRA",
+      "gates": [
+        "virtual piano",
+        "air drums",
+        "hand-position melodic instrument",
+        "note accuracy",
+        "latency <50 ms",
+        "no ghost notes",
+        "metronome synchronized recording",
+        "audio and MIDI export"
+      ],
+      "verified": []
+    },
+    {
+      "id": "10",
+      "name": "ANIMA",
+      "gates": [
+        "20 interaction sequences",
+        "speech vs noise",
+        "wake on clap",
+        "respond to greeting",
+        "look at pointed object",
+        "conversation continuity",
+        "authorized memory",
+        "no invented perception"
+      ],
+      "verified": []
+    }
+  ],
+  "crossCutting": [
+    "natural positive and negative video bank",
+    "real low light",
+    "backlight",
+    "distance",
+    "multiple people",
+    "left/right hands",
+    "occlusion",
+    "held-out actors",
+    "latency/FPS/CPU/GPU/RAM",
+    "long soak",
+    "artistic review",
+    "audiovisual evidence",
+    "shared SDK",
+    "integration docs",
+    "auto-update shell",
+    "camera recovery",
+    "only approved promotions",
+    "Prometeo production integration"
+  ]
+}
