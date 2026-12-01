@@ -1,0 +1,61 @@
+{
+  "schema": "prometeo.projection/v6",
+  "version": "7.0.0",
+  "scenes": [
+    {
+      "id": "encuentro",
+      "page": "hero.html?slide=0&hero=1",
+      "name": "Encuentro",
+      "kind": "avatar-video-then-voice"
+    },
+    {
+      "id": "rostro",
+      "page": "hero.html?slide=1",
+      "name": "Expresión"
+    },
+    {
+      "id": "manos",
+      "page": "effects.html?slide=2",
+      "name": "Manos"
+    },
+    {
+      "id": "cuerpo",
+      "page": "effects.html?slide=3",
+      "name": "Cuerpo"
+    },
+    {
+      "id": "profundidad",
+      "page": "effects.html?slide=4",
+      "name": "Profundidad"
+    },
+    {
+      "id": "voz",
+      "page": "hero.html?slide=4",
+      "name": "Voz IA"
+    },
+    {
+      "id": "escucha",
+      "page": "effects.html?slide=6",
+      "name": "Escucha"
+    },
+    {
+      "id": "transcripcion",
+      "page": "effects.html?slide=7",
+      "name": "Transcripción"
+    },
+    {
+      "id": "nix",
+      "page": "hero.html?slide=5",
+      "name": "Nix"
+    }
+  ],
+  "primary": "encuentro",
+  "hero": "facial clip followed by AI narration if endpoint succeeds",
+  "assets": {
+    "humanAudio": "https://commons.wikimedia.org/wiki/File:Ejemplos_castellano.ogg",
+    "hand": "https://commons.wikimedia.org/wiki/File:HandWaveExample.webm",
+    "body": "https://commons.wikimedia.org/wiki/File:Jumping_Jacks-GcfADxQr0kI.webm"
+  },
+  "status": "repair candidate; V6 2/7 browser jobs passed, body visual rejected; V7 not runtime approved",
+  "voice": "MMS local experimental non-commercial fallback; previous Strategy returned 402"
+}
