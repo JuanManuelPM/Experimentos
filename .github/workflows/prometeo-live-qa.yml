@@ -28,6 +28,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: bash prometeo/live/fixtures.sh ${{ matrix.fixture }}
       - run: |
           python3 -m http.server 8765 >/tmp/live-http.log 2>&1 &
