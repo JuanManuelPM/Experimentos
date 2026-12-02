@@ -1,0 +1,41 @@
+name: Prometeo LIVE r007 functional closure
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['prometeo/live/r007-qa.mjs','.github/workflows/prometeo-live-r007.yml']
+permissions:
+  contents: read
+jobs:
+  logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node prometeo/live/dual-gesture.test.mjs
+          node prometeo/live/music-render.test.mjs
+          node prometeo/live/audio-hub.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [orchestra, echo, matter]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/live-r007.log 2>&1 &
+          node prometeo/live/r007-qa.mjs ${{ matrix.module }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r007-${{ matrix.module }}
+          path: prometeo/live/qa-out/
