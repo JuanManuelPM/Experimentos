@@ -1,18 +1,7 @@
-# Benchmark · HANDS
+# HANDS benchmark
 
-Ejecutar cada algoritmo sobre las mismas entradas y ground truth independiente. Guardar versión del motor, modelo, parámetros, hashes, hardware, muestras, errores, latencia y resultados por condición. Los objetivos del contrato son:
+- `node ../../../test-lab/benchmark.mjs`: synthetic fixed-palm regression only (run from this directory).
+- `capture.html`: voluntary local target acquisition in a browser served from repository root. 10 pilot or 200 fixed-time trials alternating 20/40 px targets at 1920x1080 reference coordinates. The same raw observations are recorded for replay. Optional local video download; no upload. Record actual display size, camera and consent. Assign participant/session/split separately before formal evaluation.
+- `node measure.mjs hands-trace.json`: compare raw index, palm with initial calibration, index axis, One Euro and hybrid on the same task trace. Report hit counts, duplicates, drift diagnostics. Not ground truth for landmark accuracy or real end-to-end latency.
 
-- `target40`: 98/100 correct selections at 40 px
-- `target20`: 95/100 at 20 px
-- `pinchShift`: p95 <= 6 px at 1920x1080
-- `jitter`: RMS <= 3 px
-- `latency`: motion p95 <= 100 ms
-- `drag`: 98/100 correct grab/drag/release
-- `duplicate`: 0 unintended duplicates / 100
-- `static`: macro F1 >= .95
-- `dynamic`: macro F1 >= .95
-- `negative`: 0 accidental actions in 8 h natural negative footage
-- `loss`: safe cancellation on tracking loss
-- `dual`: two-hand recognition >= .95
-
-No hay resultados de aceptación todavía. Los tests unitarios en tests/ no sustituyen este benchmark.
+The independent natural held-out corpus remains to be collected. Drag paths, double click, scroll, custom gestures, two-hand accuracy and 8h negatives need further tasks. Do not approve human acceptance gates using synthetic data.

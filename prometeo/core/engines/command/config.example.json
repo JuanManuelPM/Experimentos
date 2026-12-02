@@ -1,0 +1,32 @@
+{
+  "wake": "prometeo",
+  "windowMs": 4000,
+  "minConfidence": 0.8,
+  "commands": [
+    {
+      "phrase": "pausa",
+      "action": "pause"
+    },
+    {
+      "phrase": "siguiente",
+      "action": "next"
+    },
+    {
+      "phrase": "volumen",
+      "action": "volume",
+      "parameter": "number",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "phrase": "cerrar",
+      "action": "close",
+      "confirm": true
+    },
+    {
+      "phrase": "ayuda",
+      "action": "help",
+      "direct": true
+    }
+  ]
+}
