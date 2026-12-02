@@ -1,0 +1,32 @@
+name: Prometeo LIVE acceptance stress
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['prometeo/reconstruction/bench-qa.mjs','.github/workflows/prometeo-live-stress.yml']
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [switches, updates]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: bash prometeo/live/fixtures.sh body
+      - run: |
+          python3 -m http.server 8765 >/tmp/live-stress.log 2>&1 &
+          node prometeo/reconstruction/bench-qa.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-${{ matrix.mode }}
+          path: prometeo/reconstruction/qa-out/
