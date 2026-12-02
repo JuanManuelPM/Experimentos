@@ -1,0 +1,42 @@
+name: Prometeo LIVE r005 input modules QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['prometeo/live/releases/*r005*','prometeo/live/input-qa.mjs','.github/workflows/prometeo-live-input-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audio-logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prometeo/live/audio-hub.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [actor, vox, echo, portal, spectrum]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - if: matrix.module == 'actor' || matrix.module == 'portal'
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          bash prometeo/live/fixtures.sh body
+      - run: |
+          python3 -m http.server 8765 >/tmp/live-r005.log 2>&1 &
+          node prometeo/live/input-qa.mjs ${{ matrix.module }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-r005-${{ matrix.module }}
+          path: prometeo/live/qa-out/
