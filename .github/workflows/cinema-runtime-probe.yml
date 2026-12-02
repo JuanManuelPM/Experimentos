@@ -1,0 +1,84 @@
+name: 3D asset import smoke test
+on:
+  push:
+    branches: ['candidate/cinema-runtime-probe-20261202']
+    paths: ['.github/workflows/cinema-runtime-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Install renderer and encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg
+          blender --version
+      - name: Download original CC0 asset and verify bytes
+        run: |
+          mkdir -p evidence
+          curl --fail --location --retry 2 --max-time 60 'https://raw.githubusercontent.com/JuanManuelPM/Experimentos/4529f6f58e3a08a907e7766c958705a0c1d9830f/prometeo-assets/packs/06-ultimate-modular-women-pack/Worker.glb' -o worker.glb
+          echo '00bd8f9da25b9196f61d2f4d9f21972f98632665926ed4da2652c0c020fd0bc6  worker.glb' | sha256sum -c -
+      - name: Real mesh and rig render
+        run: |
+          cat > probe.py <<'PY'
+          import bpy, math, json
+          from mathutils import Vector
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.import_scene.gltf(filepath='worker.glb')
+          meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
+          rigs=[o for o in bpy.context.scene.objects if o.type=='ARMATURE']
+          assert meshes and rigs
+          assert sum(len(r.data.bones) for r in rigs)>=30
+          assert any(any(m.type=='ARMATURE' for m in o.modifiers) for o in meshes)
+          pts=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+          lo=Vector(tuple(min(p[i] for p in pts) for i in range(3)))
+          hi=Vector(tuple(max(p[i] for p in pts) for i in range(3)))
+          center=(lo+hi)/2
+          height=hi.z-lo.z
+          assert height>0
+          for o in meshes:
+              for m in o.data.materials:
+                  if m and m.use_nodes:
+                      for n in m.node_tree.nodes:
+                          if n.type=='BSDF_PRINCIPLED':
+                              n.inputs['Metallic'].default_value=0
+                              n.inputs['Roughness'].default_value=.55
+          bpy.ops.mesh.primitive_plane_add(size=height*15, location=(center.x,center.y,lo.z-.02))
+          mat=bpy.data.materials.new('Neutral floor'); mat.diffuse_color=(.12,.15,.18,1); bpy.context.object.data.materials.append(mat)
+          scene=bpy.context.scene
+          scene.world=bpy.data.worlds.new('Studio');scene.world.use_nodes=True
+          scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.24,.28,.32,1)
+          scene.world.node_tree.nodes['Background'].inputs[1].default_value=.4
+          def light(pos,power,size,color):
+              bpy.ops.object.light_add(type='AREA',location=center+Vector(pos)*height)
+              ob=bpy.context.object; ob.data.energy=power*height**2;ob.data.shape='DISK';ob.data.size=size*height;ob.data.color=color
+              ob.rotation_euler=(center-ob.location).to_track_quat('-Z','Y').to_euler()
+          light((1,-2,2),450,1.2,(1,.85,.72));light((-2,-1,1),250,1.5,(.6,.8,1));light((0,2,2),500,1,(.8,.9,1))
+          bpy.ops.object.camera_add();cam=bpy.context.object; scene.camera=cam
+          scene.render.engine='CYCLES';scene.cycles.samples=8;scene.cycles.use_denoising=True;scene.render.threads_mode='FIXED';scene.render.threads=4
+          scene.render.resolution_x=480;scene.render.resolution_y=480;scene.render.resolution_percentage=100
+          scene.render.image_settings.file_format='PNG'
+          rig=rigs[0]
+          bones=rig.pose.bones
+          arm=next((b for b in bones if 'UpperArm.L' in b.name),None)
+          if arm:
+              arm.rotation_mode='XYZ';arm.rotation_euler[2]=.65
+          for name,target,dist in [('body',center,2.4),('face',Vector((center.x,center.y,hi.z-height*.12)),.65),('hands',Vector((center.x,center.y,center.z+height*.10)),1.6)]:
+              cam.location=target+Vector((.25,-1,.13))*height*dist
+              cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=45
+              scene.render.filepath='evidence/'+name+'.png';bpy.ops.render.render(write_still=True)
+          bpy.ops.wm.save_as_mainfile(filepath='evidence/probe.blend')
+          json.dump({'meshCount':len(meshes),'vertices':sum(len(o.data.vertices) for o in meshes),'bones':sum(len(r.data.bones) for r in rigs),'source':'full verified original GLB','render':'3 stills','artApproval':'NOT_RUN'},open('evidence/result.json','w'),indent=2)
+          PY
+          blender -b -t 4 --python-exit-code 1 --python probe.py
+          test -s evidence/body.png && test -s evidence/face.png && test -s evidence/hands.png
+          cat evidence/result.json
+      - name: Retain smoke test evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3d-runtime-probe
+          path: evidence/
+          retention-days: 1
