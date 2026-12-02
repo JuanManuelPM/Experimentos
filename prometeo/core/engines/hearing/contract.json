@@ -1,0 +1,74 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "hearing",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Acontecimientos acústicos, no palabras",
+  "dependencies": [],
+  "features": [
+    "multilabel",
+    "start/end",
+    "intensity",
+    "confidence",
+    "unknown",
+    "noise/echo handling",
+    "configurable categories"
+  ],
+  "output": [
+    "sound.start",
+    "sound.update",
+    "sound.end",
+    "sound.unknown"
+  ],
+  "gates": [
+    {
+      "id": "categories",
+      "criterion": "20 initial classes",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "corpus",
+      "criterion": "50 independent recordings per class",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "f1",
+      "criterion": "macro F1 >=.90",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "overlap",
+      "criterion": "overlap F1 >=.80",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "latency",
+      "criterion": "brief events <=1.2 s",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "unknown",
+      "criterion": "reject unsupported events",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "negative",
+      "criterion": "<=1 false command /8 h",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "duration",
+      "criterion": "8 h continuous",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

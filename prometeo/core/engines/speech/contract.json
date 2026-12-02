@@ -1,0 +1,83 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "speech",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "ASR continuo, temporal y verificable",
+  "dependencies": [],
+  "features": [
+    "streaming",
+    "files",
+    "VAD",
+    "partial/final segments",
+    "word timing",
+    "speaker labels",
+    "editing",
+    "search",
+    "TXT/JSON/SRT/VTT",
+    "coverage tracking"
+  ],
+  "output": [
+    "speech.partial",
+    "speech.final",
+    "speech.coverage",
+    "speech.word"
+  ],
+  "gates": [
+    {
+      "id": "werClean",
+      "criterion": "WER <=.10 clean audio",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "werNoise",
+      "criterion": "WER <=.20 moderate noise",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "wordTime",
+      "criterion": "median absolute word timestamp error <=200 ms",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "hour",
+      "criterion": "60 min continuous",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "loss",
+      "criterion": "zero lost segments",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "der",
+      "criterion": "diarization error <=.15 on reference conversations",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "silence",
+      "criterion": "no fabricated text on silence",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rtf",
+      "criterion": "real-time factor <=1",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "export",
+      "criterion": "TXT JSON SRT VTT verified",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

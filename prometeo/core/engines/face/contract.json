@@ -1,0 +1,81 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "face",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Canales de movimiento facial, sin atribuir estados mentales",
+  "dependencies": [],
+  "features": [
+    "landmarks",
+    "52 expression channels",
+    "neutral calibration",
+    "head orientation",
+    "blink left/right",
+    "approximate gaze",
+    "uncertainty",
+    "record/replay"
+  ],
+  "output": [
+    "face.channels",
+    "face.head",
+    "face.gaze",
+    "face.lost"
+  ],
+  "gates": [
+    {
+      "id": "expressions",
+      "criterion": "10 motions detection >=.95",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "blink",
+      "criterion": "independent eyelids",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "crossTalk",
+      "criterion": "measure and minimize cross-channel interference",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "head",
+      "criterion": "angular error <=5 degrees",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "gaze",
+      "criterion": "calibrated gaze error <=5 degrees",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "latency",
+      "criterion": "p95 <=100 ms",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "occlusion",
+      "criterion": "recovery <=500 ms",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "duration",
+      "criterion": "30 min continuous",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "conditions",
+      "criterion": "glasses/lighting/distance separate results",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

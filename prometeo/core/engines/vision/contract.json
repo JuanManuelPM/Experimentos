@@ -1,0 +1,76 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "vision",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Objetos, seguimiento, profundidad relativa y señalamiento",
+  "dependencies": [
+    "hands"
+  ],
+  "features": [
+    "object boxes",
+    "persistent track IDs",
+    "segmentation",
+    "relative depth",
+    "occlusion",
+    "pointed object",
+    "uncertainty"
+  ],
+  "output": [
+    "vision.objects",
+    "vision.depth",
+    "vision.target",
+    "vision.lost"
+  ],
+  "gates": [
+    {
+      "id": "map",
+      "criterion": "mAP50 >=.85 selected categories",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "idf1",
+      "criterion": "IDF1 >=.90",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "depth",
+      "criterion": "relative ordering >=.90",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "point",
+      "criterion": "95/100 pointed objects",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "occlusion",
+      "criterion": "recovery >=.90",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "unknown",
+      "criterion": "reject unknown objects",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "multi",
+      "criterion": "10 tracked objects",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "fps",
+      "criterion": "light detector >=15 FPS on reference device",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

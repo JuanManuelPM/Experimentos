@@ -1,0 +1,80 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "body",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Captura de postura y movimiento, exportación independiente del avatar",
+  "dependencies": [],
+  "features": [
+    "joint tracking",
+    "orientation",
+    "motion capture",
+    "occlusion",
+    "record",
+    "replay",
+    "skeletal export",
+    "ground contact"
+  ],
+  "output": [
+    "body.pose",
+    "body.bones",
+    "body.lost"
+  ],
+  "gates": [
+    {
+      "id": "angles",
+      "criterion": "mean angular error <=15 degrees",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "joints",
+      "criterion": "visible joints >=.95 under defined tolerance",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "motions",
+      "criterion": "30 sequences each walk/turn/squat",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "feet",
+      "criterion": "foot slip <=5 cm calibrated",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "bones",
+      "criterion": "bone length variation <=5% calibrated",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "latency",
+      "criterion": "p95 <=120 ms",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "duration",
+      "criterion": "30 min recording",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rigs",
+      "criterion": "3 skeletons",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "export",
+      "criterion": "JSON and skeletal animation",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

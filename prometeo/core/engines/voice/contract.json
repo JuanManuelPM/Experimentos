@@ -1,0 +1,82 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "voice",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Síntesis vocal consistente y reutilizable",
+  "dependencies": [],
+  "features": [
+    "provider API",
+    "voice identities",
+    "speed and pitch",
+    "emotion",
+    "long text",
+    "cache",
+    "cancel",
+    "export",
+    "timing"
+  ],
+  "output": [
+    "voice.chunk",
+    "voice.ready",
+    "voice.error",
+    "voice.cancel"
+  ],
+  "gates": [
+    {
+      "id": "texts",
+      "criterion": "50 reference texts",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "identity",
+      "criterion": ">=.95 perceived identity consistency",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "pronunciation",
+      "criterion": ">=.98 evaluated words",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "firstAudio",
+      "criterion": "<=1.5 s after warmup target",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "long",
+      "criterion": "30 min narration",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "loss",
+      "criterion": "zero missing chunks/cuts",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "phonemes",
+      "criterion": "median error <=80 ms",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "emotion",
+      "criterion": ">=.85 human recognition",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "cache",
+      "criterion": "100% valid identical cache hits",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "core.corpus/v1",
+  "engine": "vision",
+  "targets": [
+    "500 annotated images",
+    "100 annotated videos",
+    "relative depth pairs"
+  ],
+  "entries": [],
+  "splitPolicy": "by person and recording session; separate tuning and held-out test",
+  "status": "collection-pending",
+  "requiredFields": [
+    "id",
+    "source",
+    "license",
+    "consent",
+    "sha256",
+    "split",
+    "labels",
+    "reference",
+    "conditions"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "hands",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Interacción manual precisa, independiente de aplicaciones",
+  "dependencies": [],
+  "features": [
+    "cursor",
+    "click",
+    "double-click",
+    "secondary click",
+    "grab",
+    "drag",
+    "release",
+    "scroll",
+    "static gestures",
+    "dynamic gestures",
+    "dual-hand rotation and scale",
+    "calibration",
+    "custom gestures",
+    "safe cancellation"
+  ],
+  "output": [
+    "pointer.move",
+    "pointer.down",
+    "pointer.drag",
+    "pointer.up",
+    "pointer.click",
+    "pointer.cancel",
+    "gesture",
+    "transform"
+  ],
+  "gates": [
+    {
+      "id": "target40",
+      "criterion": "98/100 correct selections at 40 px",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "target20",
+      "criterion": "95/100 at 20 px",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "pinchShift",
+      "criterion": "p95 <= 6 px at 1920x1080",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "jitter",
+      "criterion": "RMS <= 3 px",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "latency",
+      "criterion": "motion p95 <= 100 ms",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "drag",
+      "criterion": "98/100 correct grab/drag/release",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "duplicate",
+      "criterion": "0 unintended duplicates / 100",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "static",
+      "criterion": "macro F1 >= .95",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "dynamic",
+      "criterion": "macro F1 >= .95",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "negative",
+      "criterion": "0 accidental actions in 8 h natural negative footage",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "loss",
+      "criterion": "safe cancellation on tracking loss",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "dual",
+      "criterion": "two-hand recognition >= .95",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

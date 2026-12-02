@@ -1,0 +1,86 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "command",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Palabra de activación e instrucciones de voz deterministas",
+  "dependencies": [
+    "speech"
+  ],
+  "features": [
+    "wake phrase",
+    "direct commands",
+    "command window",
+    "numeric parameters",
+    "cancel",
+    "confirm",
+    "custom aliases",
+    "deduplication",
+    "self-audio guard",
+    "authorized speaker optional"
+  ],
+  "output": [
+    "command.wake",
+    "command.action",
+    "command.cancel",
+    "command.expired",
+    "command.reject"
+  ],
+  "gates": [
+    {
+      "id": "wake",
+      "criterion": "wake recall >= .98",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "command",
+      "criterion": "post-wake action accuracy >= .98",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "parameter",
+      "criterion": "parameter accuracy >= .95",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "cancel",
+      "criterion": "100/100 cancellation",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "duplicate",
+      "criterion": "0 duplicates /100",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "negative",
+      "criterion": "<=1 false activation /8 h",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "wakeLatency",
+      "criterion": "wake p95 <=300 ms after word",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "commandLatency",
+      "criterion": "command p95 <=500 ms after utterance",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "noise",
+      "criterion": "accuracy >=.90 in moderate noise",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}

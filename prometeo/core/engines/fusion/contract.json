@@ -1,0 +1,90 @@
+{
+  "schema": "core.contract/v1",
+  "engine": "fusion",
+  "version": "0.1.0",
+  "state": "foundation",
+  "purpose": "Asociación temporal y ejecución segura de acciones multimodales",
+  "dependencies": [
+    "hands",
+    "command",
+    "speech",
+    "face",
+    "body",
+    "hearing",
+    "vision",
+    "voice"
+  ],
+  "features": [
+    "event bus",
+    "shared clock",
+    "action registry",
+    "context",
+    "association",
+    "conflict rejection",
+    "cancel",
+    "trace",
+    "replay"
+  ],
+  "output": [
+    "fusion.action",
+    "fusion.reject",
+    "fusion.cancel"
+  ],
+  "gates": [
+    {
+      "id": "sequences",
+      "criterion": "200 sequences",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "accuracy",
+      "criterion": ">=.95 correct interpretation",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "sync",
+      "criterion": "temporal association error <=50 ms",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "conflict",
+      "criterion": "resolve or cancel",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "insufficient",
+      "criterion": "no action without required evidence",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "duplicate",
+      "criterion": "zero duplicated actions",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "loss",
+      "criterion": "safe recovery",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "invented",
+      "criterion": "zero fabricated perceptions in corpus",
+      "state": "pending",
+      "evidence": []
+    },
+    {
+      "id": "duration",
+      "criterion": "60 min simultaneous",
+      "state": "pending",
+      "evidence": []
+    }
+  ],
+  "promotion": "all gates require independent evidence and review"
+}
