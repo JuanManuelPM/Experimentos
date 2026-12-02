@@ -1,0 +1,13 @@
+import {event} from '../../../shared/events.mjs';
+export const normalize=s=>String(s||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+export class CommandEngine {
+ constructor({wake='prometeo',windowMs=4000,commands=[],minConfidence=.8,confirmMs=3000}={}){this.wake=normalize(wake);if(!this.wake)throw Error('wake required');this.windowMs=windowMs;this.confirmMs=confirmMs;this.minConfidence=minConfidence;this.commands=commands.map(c=>({...c,phrase:normalize(c.phrase)}));this.reset()}
+ reset(){this.until=-1;this.pending=null;this.ids=new Set()}
+ tick(t){if(this.pending&&t>this.pending.until){this.pending=null;this.until=-1;return [event('command','command.expired',t,{})]}if(this.until>=0&&t>this.until){this.until=-1;return[event('command','command.expired',t,{})]}return[]}
+ input({text,t,id,final=true,confidence=null,source='mic'}={}){if(!Number.isFinite(t))throw Error('timestamp required');const out=this.tick(t),emit=(type,payload)=>out.push(event('command',type,t,payload,confidence,id??null));if(!final||source!=='mic'||confidence!==null&&confidence<this.minConfidence)return out;if(!id||this.ids.has(id))return out;this.ids.add(id);if(this.ids.size>2048)this.ids.delete(this.ids.values().next().value);
+ let s=normalize(text);if(s===this.wake||s.startsWith(this.wake+' ')){this.until=t+this.windowMs;this.pending=null;emit('command.wake',{});s=s.slice(this.wake.length).trim();if(!s)return out}
+ if(s==='cancelar'&&this.until>=t){this.until=-1;this.pending=null;emit('command.cancel',{});return out}
+ if(this.pending){if(s==='confirmar'||s==='si confirmar'){const a=this.pending.action;this.pending=null;this.until=-1;emit('command.action',a)}else{this.pending=null;this.until=-1;emit('command.reject',{reason:'confirmation required'})}return out}
+ const matches=[];for(const c of this.commands){if(this.until<t&&!c.direct)continue;if(c.parameter==='number'){if(s.startsWith(c.phrase+' ')){const raw=s.slice(c.phrase.length+1);const words={cero:0,diez:10,veinte:20,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100};const v=/^\d{1,3}$/.test(raw)?Number(raw):words[raw];if(Number.isFinite(v)&&v>=(c.min??0)&&v<=(c.max??100))matches.push({c,args:{value:v}})}}else if(s===c.phrase)matches.push({c,args:{}})}
+ if(matches.length!==1){if(this.until>=t)emit('command.reject',{reason:matches.length?'ambiguous':'unknown'});return out}const {c,args}=matches[0],action={action:c.action,args};if(c.confirm){this.pending={action,until:t+this.confirmMs};this.until=this.pending.until;emit('command.confirm',action)}else{this.until=-1;emit('command.action',action)}return out}
+}

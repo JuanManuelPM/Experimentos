@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {BodyEngine,angularError,boneVectors} from '../src/index.mjs';
+const pts=Array.from({length:33},(_,i)=>({x:i*.1,y:i*.03,z:0,visibility:1}));
+test('pose recording, angle reference and occlusion',()=>{assert.ok(angularError(pts,pts).mean<.00001);const b=new BodyEngine();b.start(0);assert.equal(b.step({t:10,world:pts})[1].payload.bones.length,8);const x=[...pts];x[13]={...x[13],visibility:0};assert.equal(boneVectors(x)[0],null);b.step({t:20,world:x});const r=b.stop();assert.equal(r.frames.length,2);assert.equal(r.frames[1].world[13],null);assert.equal(b.step({t:30,world:null})[0].type,'body.lost')});

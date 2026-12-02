@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {FaceEngine} from '../src/index.mjs';
+test('independent channels, neutral calibration, missing gaze stays absent',()=>{const f=new FaceEngine();f.calibrate([{blinkLeft:.1,blinkRight:.1},{blinkLeft:.1,blinkRight:.1}]);const out=f.step({t:0,channels:{blinkLeft:1,blinkRight:.1}});assert.equal(out[0].payload.channels.blinkLeft,1);assert.equal(out[0].payload.channels.blinkRight,0);assert.equal(out.length,1);assert.equal(f.step({t:100,visible:false})[0].type,'face.lost')});
