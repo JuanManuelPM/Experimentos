@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "source",
+    "license",
+    "consent",
+    "sha256",
+    "split",
+    "labels",
+    "reference",
+    "conditions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "consent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "split": {
+      "enum": [
+        "tuning",
+        "held-out",
+        "smoke-only"
+      ]
+    },
+    "labels": {
+      "type": "array"
+    },
+    "reference": {},
+    "conditions": {
+      "type": "object"
+    },
+    "participant": {
+      "type": "string"
+    },
+    "session": {
+      "type": "string"
+    }
+  }
+}

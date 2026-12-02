@@ -1,0 +1,57 @@
+name: PROMETEO CORE engineering CI
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['prometeo/core/**','.github/workflows/prometeo-core.yml']
+permissions:
+  contents: read
+jobs:
+  pure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and structure
+        working-directory: prometeo/core
+        run: |
+          find . -name '*.mjs' -print0 | xargs -0 -n1 node --check
+          npm run audit
+      - name: Logic regression
+        working-directory: prometeo/core
+        run: npm test
+      - name: Synthetic comparison (not human acceptance)
+        working-directory: prometeo/core
+        run: |
+          mkdir -p qa-out
+          node test-lab/benchmark.mjs | tee qa-out/hands-synthetic.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-pure-benchmark
+          path: prometeo/core/qa-out/
+  media-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [hands, face, body]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node prometeo/core/test-lab/fixtures.mjs
+      - run: |
+          python3 -m http.server 8765 >/tmp/core-http.log 2>&1 &
+          cd prometeo/core
+          node test-lab/media-smoke.mjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-media-${{ matrix.engine }}
+          path: prometeo/core/qa-out/
