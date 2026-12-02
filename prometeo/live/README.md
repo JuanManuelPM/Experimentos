@@ -8,3 +8,7 @@ Corrected camera-zone presentation, image-aspect-aware geometry, strict four-fin
 
 ## r002 registry
 MATTER is now a real Three.js interaction prototype with three objects, manual or pinch picking, gravity and simple stacking; not a production physics engine. MIRROR exposes actual portrait and expression diagnostics, with dedicated camera-video test. AIR CONTROL reports real media state. Browser QA adds an actual canvas drag and release test, plus screenshots. r002 remains a candidate until the browser tests pass. No claim of completing all ten modules.
+
+
+## r004 and r005
+r004: all browser scenarios passed (46716144011, 46716144126); screenshots inspected, composition still not artistic final. Public candidate, not DONE. r005: all ten modules now have independent mounts, no old iframe lab placeholders. ACTOR exports landmark JSON, not retargeted animation; MIRROR two VRM identities saved locally; VOX editable local MMS demo, not WalkieChat; ECHO local Parakeet file/live microphone and segment timestamps, not word-level timestamps or diarization; SPECTRUM local YAMNet and category reactive visuals, classification accuracy not established; PORTAL one inferred textured depth mesh, not complete 3D reconstruction. Microphone only starts with user action and is released on module destruction. New CI uses real model inputs and exports, not approval of full original targets. r005 is candidate only.
