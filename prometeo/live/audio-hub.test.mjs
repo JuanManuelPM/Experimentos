@@ -1,0 +1,2 @@
+import {resample,mergeText,vttTime,wav} from './audio-hub.mjs';
+const a=new Float32Array(48000).fill(.25),b=resample(a,48000);if(b.length!==16000||Math.abs(b[100]-.25)>1e-6)throw Error('resample');if(mergeText('hola mundo','mundo otra vez')!=='hola mundo otra vez')throw Error('merge');if(vttTime(61.123)!=='00:01:01.123')throw Error('vtt');const data=new Uint8Array(await wav(b).arrayBuffer());if(String.fromCharCode(...data.slice(0,4))!=='RIFF'||data.length!==32044)throw Error('wav');console.log('PASS 4 audio utilities');
