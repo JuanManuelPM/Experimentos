@@ -69,7 +69,10 @@
         "46708458907 mirror: 51 frames, 51 matched channels; not expression accuracy"
       ],
       "status": "partial",
-      "complete": false
+      "complete": false,
+      "candidateFeatures": [
+        "local VRM import"
+      ]
     },
     {
       "id": "02",
@@ -106,7 +109,8 @@
         "robust physics"
       ],
       "verified": [
-        "3D mount and pointer drag; not camera grabbing"
+        "3D mount and pointer drag; not camera grabbing",
+        "pointer grab/drop, JSON export and reset"
       ],
       "evidence": [
         "46708458907 sequence: 3D scene load"
@@ -132,7 +136,10 @@
         "live capture of body fixture and export of 20 landmark frames; not skeletal animation"
       ],
       "status": "partial",
-      "complete": false
+      "complete": false,
+      "candidateFeatures": [
+        "landmark recording import and replay"
+      ]
     },
     {
       "id": "05",
@@ -170,7 +177,8 @@
         "search/edit"
       ],
       "verified": [
-        "real Spanish clip, partial VTT export; whole-file accuracy not established"
+        "real Spanish clip, partial VTT export; whole-file accuracy not established",
+        "complete 4-segment reference clip, manual correction, TXT/VTT export; WER not calculated"
       ],
       "status": "partial",
       "complete": false
@@ -192,7 +200,10 @@
         "one depth mesh of 25600 vertices"
       ],
       "status": "partial",
-      "complete": false
+      "complete": false,
+      "candidateFeatures": [
+        "GLB export and adjustable relief"
+      ]
     },
     {
       "id": "08",
@@ -229,7 +240,8 @@
         "audio and MIDI export"
       ],
       "verified": [
-        "8 recorded pointer notes and MIDI export"
+        "8 recorded pointer notes and MIDI export",
+        "8 pointer notes, MIDI/WAV download, recording playback"
       ],
       "status": "partial",
       "complete": false
@@ -251,7 +263,13 @@
         "3D companion reacts to actual face video"
       ],
       "status": "partial",
-      "complete": false
+      "complete": false,
+      "candidateFeatures": [
+        "bounded text commands",
+        "explicit local name memory and deletion",
+        "YAMNet microphone/file sound reaction",
+        "optional local experimental TTS"
+      ]
     }
   ],
   "crossCutting": [
@@ -289,6 +307,12 @@
       "run": "https://github.com/JuanManuelPM/Experimentos/actions/runs/46785246280"
     },
     "inputs": "https://github.com/JuanManuelPM/Experimentos/actions/runs/46776908813",
-    "regression": "https://github.com/JuanManuelPM/Experimentos/actions/runs/46785246142"
+    "regression": "https://github.com/JuanManuelPM/Experimentos/actions/runs/46785246142",
+    "r007": {
+      "technical": "PASS",
+      "functional": "https://github.com/JuanManuelPM/Experimentos/actions/runs/46787551192",
+      "regression": "https://github.com/JuanManuelPM/Experimentos/actions/runs/46787551241",
+      "limits": "Pointer-based tests; dual-hand gestures not human-video validated."
+    }
   }
 }

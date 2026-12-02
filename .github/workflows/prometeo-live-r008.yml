@@ -1,0 +1,51 @@
+name: Prometeo LIVE r008 capabilities QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['prometeo/live/r008-qa.mjs','.github/workflows/prometeo-live-r008.yml']
+permissions:
+  contents: read
+jobs:
+  logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prometeo/live/anima-brain.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [anima, actor, mirror, portal]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - if: matrix.module != 'mirror'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - if: matrix.module == 'actor' || matrix.module == 'portal'
+        run: bash prometeo/live/fixtures.sh body
+      - if: matrix.module == 'anima'
+        run: |
+          mkdir -p prometeo/live/fixtures
+          curl -fL --retry 3 -A 'PrometeoLiveQA/1.0' 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Ejemplos_castellano.ogg' -o /tmp/speech.ogg
+          ffmpeg -loglevel error -y -i /tmp/speech.ogg -ar 48000 -ac 1 -c:a pcm_s16le prometeo/live/fixtures/speech.wav
+      - if: matrix.module == 'mirror'
+        run: |
+          mkdir -p prometeo/live/fixtures
+          curl -fL --retry 3 'https://raw.githubusercontent.com/hinzka/52blendshapes-for-VRoid-face/main/VRoid_V110_Female_v1.1.3.vrm' -o prometeo/live/fixtures/avatar.vrm
+      - run: |
+          python3 -m http.server 8765 >/tmp/live-r008.log 2>&1 &
+          node prometeo/live/r008-qa.mjs ${{ matrix.module }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r008-${{ matrix.module }}
+          path: prometeo/live/qa-out/
