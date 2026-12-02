@@ -5,3 +5,6 @@ Engine tests synthetic feature streams, including eight simulated hours (not ela
 
 ## r002 shell and test improvements
 Corrected camera-zone presentation, image-aspect-aware geometry, strict four-finger geometric fallback, bounded diagnostics, demo source per module, automatic default project, release rejection cache, and early runtime rollback. The initial real-video wave test confirmed same track across module switch and valid/invalid mocked release-pointer updates; face negative passed. Original composed palm failed with 113 tracked frames and no opening; new composed fixtures explicitly place palm in declared zone and add a separate pinch image. Still not natural positive user footage. Source attribution in video-bank.json. Shell changes require one page reload on already-running r001. No user media uploaded. Do not equate simulated hours to real-time soak.
+
+## r002 registry
+MATTER is now a real Three.js interaction prototype with three objects, manual or pinch picking, gravity and simple stacking; not a production physics engine. MIRROR exposes actual portrait and expression diagnostics, with dedicated camera-video test. AIR CONTROL reports real media state. Browser QA adds an actual canvas drag and release test, plus screenshots. r002 remains a candidate until the browser tests pass. No claim of completing all ten modules.
