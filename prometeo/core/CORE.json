@@ -1,0 +1,154 @@
+{
+  "schema": "prometeo.core/v1",
+  "status": "foundation-candidate",
+  "rules": [
+    "No derived applications until relevant gates pass",
+    "A passing unit test is not a human benchmark",
+    "Never replace a missing measurement with synthetic evidence",
+    "No automatic promotion without reviewed evidence",
+    "Preserve old LIVE and all experimental applications"
+  ],
+  "order": [
+    "hands",
+    "command",
+    "speech",
+    "voice",
+    "face",
+    "body",
+    "hearing",
+    "vision",
+    "fusion"
+  ],
+  "engines": [
+    {
+      "id": "hands",
+      "name": "HANDS",
+      "priority": 1,
+      "dependencies": [],
+      "path": "engines/hands",
+      "contract": "engines/hands/contract.json",
+      "entry": "engines/hands/src/index.mjs",
+      "state": "foundation",
+      "gates": 12
+    },
+    {
+      "id": "command",
+      "name": "COMMAND",
+      "priority": 2,
+      "dependencies": [
+        "speech"
+      ],
+      "path": "engines/command",
+      "contract": "engines/command/contract.json",
+      "entry": "engines/command/src/index.mjs",
+      "state": "foundation",
+      "gates": 9
+    },
+    {
+      "id": "speech",
+      "name": "SPEECH",
+      "priority": 3,
+      "dependencies": [],
+      "path": "engines/speech",
+      "contract": "engines/speech/contract.json",
+      "entry": "engines/speech/src/index.mjs",
+      "state": "foundation",
+      "gates": 9
+    },
+    {
+      "id": "face",
+      "name": "FACE",
+      "priority": 4,
+      "dependencies": [],
+      "path": "engines/face",
+      "contract": "engines/face/contract.json",
+      "entry": "engines/face/src/index.mjs",
+      "state": "foundation",
+      "gates": 9
+    },
+    {
+      "id": "body",
+      "name": "BODY",
+      "priority": 5,
+      "dependencies": [],
+      "path": "engines/body",
+      "contract": "engines/body/contract.json",
+      "entry": "engines/body/src/index.mjs",
+      "state": "foundation",
+      "gates": 9
+    },
+    {
+      "id": "hearing",
+      "name": "HEARING",
+      "priority": 6,
+      "dependencies": [],
+      "path": "engines/hearing",
+      "contract": "engines/hearing/contract.json",
+      "entry": "engines/hearing/src/index.mjs",
+      "state": "foundation",
+      "gates": 8
+    },
+    {
+      "id": "vision",
+      "name": "VISION",
+      "priority": 7,
+      "dependencies": [
+        "hands"
+      ],
+      "path": "engines/vision",
+      "contract": "engines/vision/contract.json",
+      "entry": "engines/vision/src/index.mjs",
+      "state": "foundation",
+      "gates": 8
+    },
+    {
+      "id": "voice",
+      "name": "VOICE",
+      "priority": 8,
+      "dependencies": [],
+      "path": "engines/voice",
+      "contract": "engines/voice/contract.json",
+      "entry": "engines/voice/src/index.mjs",
+      "state": "foundation",
+      "gates": 9
+    },
+    {
+      "id": "fusion",
+      "name": "FUSION",
+      "priority": 9,
+      "dependencies": [
+        "hands",
+        "command",
+        "speech",
+        "face",
+        "body",
+        "hearing",
+        "vision",
+        "voice"
+      ],
+      "path": "engines/fusion",
+      "contract": "engines/fusion/contract.json",
+      "entry": "engines/fusion/src/index.mjs",
+      "state": "foundation",
+      "gates": 9
+    }
+  ],
+  "infrastructure": [
+    "shared",
+    "test-lab",
+    "data",
+    "docs",
+    "adapters"
+  ],
+  "baseline": {
+    "repo": "JuanManuelPM/Experimentos",
+    "ref": "771b0c8ee51b635d53e0973caa68cab12c2b9b38",
+    "legacy": "prometeo/live/",
+    "historicalEvidence": [
+      "46785246280",
+      "46787551192",
+      "46787551241"
+    ],
+    "notCoreAcceptance": true
+  }
+}

@@ -1,0 +1,4 @@
+export function event(source,type,t,payload={},confidence=null,id=null){if(!source||!type||!Number.isFinite(t)||t<0)throw TypeError('event contract');if(confidence!==null&&(!Number.isFinite(confidence)||confidence<0||confidence>1))throw TypeError('confidence');return Object.freeze({schema:'core.event/v1',source,type,t,payload,confidence,id})}
+export class Bus{constructor(){this.listeners=new Set();this.last=new Map()}subscribe(fn){if(typeof fn!=='function')throw TypeError('listener');this.listeners.add(fn);return()=>this.listeners.delete(fn)}emit(e){const last=this.last.get(e.source)??-Infinity;if(e.t<last)throw Error('out-of-order source');this.last.set(e.source,e.t);for(const f of [...this.listeners])f(e);return e}reset(){this.last.clear()}}
+export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export function percentile(x,q){if(!x.length)return null;const v=[...x].sort((a,b)=>a-b);return v[Math.max(0,Math.min(v.length-1,Math.ceil(q*v.length)-1))]}

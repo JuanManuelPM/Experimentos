@@ -1,0 +1,13 @@
+{
+  "name": "prometeo-core",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test engines/*/tests/*.test.mjs test-lab/tests/*.test.mjs",
+    "audit": "node test-lab/audit.mjs",
+    "benchmark": "node test-lab/benchmark.mjs"
+  }
+}

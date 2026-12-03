@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "engine",
+    "gate",
+    "build",
+    "corpusDigest",
+    "sampleCount",
+    "method",
+    "result",
+    "status",
+    "hardware",
+    "reviewer",
+    "artifact"
+  ],
+  "properties": {
+    "engine": {
+      "type": "string"
+    },
+    "gate": {
+      "type": "string"
+    },
+    "build": {
+      "type": "string"
+    },
+    "corpusDigest": {
+      "type": "string"
+    },
+    "sampleCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "method": {
+      "enum": [
+        "synthetic",
+        "model-smoke",
+        "held-out-human",
+        "calibrated-reference",
+        "soak"
+      ]
+    },
+    "result": {},
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "partial"
+      ]
+    },
+    "hardware": {
+      "type": "object"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "artifact": {
+      "type": "string"
+    }
+  }
+}

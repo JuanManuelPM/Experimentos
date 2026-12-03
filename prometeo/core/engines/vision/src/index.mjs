@@ -1,0 +1,8 @@
+import {event} from '../../../shared/events.mjs';
+export function iou(a,b){const x=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)),y=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)),i=x*y;return i/Math.max(1e-9,a.w*a.h+b.w*b.h-i)}
+const valid=d=>d&&typeof d.label==='string'&&Number.isFinite(d.score)&&[d.box?.x,d.box?.y,d.box?.w,d.box?.h].every(Number.isFinite)&&d.box.w>0&&d.box.h>0;
+export class VisionEngine{
+ constructor({minScore=.6,minIoU=.25,maxAgeMs=700}={}){Object.assign(this,{minScore,minIoU,maxAgeMs});this.tracks=new Map();this.seq=0;this.last=-Infinity}
+ step({t,detections=[]}){if(!Number.isFinite(t)||t<this.last)throw Error('timestamp');this.last=t;for(const [id,v] of this.tracks)if(t-v.t>this.maxAgeMs)this.tracks.delete(id);const used=new Set(),out=[];for(const d of detections.filter(x=>valid(x)&&x.score>=this.minScore).sort((a,b)=>b.score-a.score)){let match=null,best=this.minIoU;for(const [id,v] of this.tracks){if(used.has(id)||v.label!==d.label)continue;const q=iou(v.box,d.box);if(q>best){best=q;match=id}}const id=match??'obj-'+(++this.seq),v={id,label:d.label,score:d.score,box:{...d.box},t};this.tracks.set(id,v);used.add(id);out.push(v)}return[event('vision','vision.objects',t,{objects:out})]}
+ target({x,y,t}){const hits=[...this.tracks.values()].filter(v=>t-v.t<=this.maxAgeMs&&t>=v.t&&x>=v.box.x&&x<=v.box.x+v.box.w&&y>=v.box.y&&y<=v.box.y+v.box.h);if(hits.length!==1)return event('vision','vision.target',t,{target:null,reason:hits.length?'ambiguous':'not-detected'});return event('vision','vision.target',t,{target:hits[0].id,label:hits[0].label},hits[0].score)}
+}
