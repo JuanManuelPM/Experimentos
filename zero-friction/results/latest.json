@@ -1,9 +1,9 @@
 {
   "schema": "worker-lab.zero-friction/v1",
-  "run_id": "zf-53014006792",
-  "started_at": "2026-12-31T18:08:03.659Z",
-  "finished_at": "2026-12-31T18:08:15.536Z",
-  "duration_ms": 11877,
+  "run_id": "zf-53180721038",
+  "started_at": "2027-01-01T18:30:27.779Z",
+  "finished_at": "2027-01-01T18:32:42.977Z",
+  "duration_ms": 135198,
   "human_actions": 0,
   "cost_usd": 0,
   "fully_zero_friction": true,
@@ -21,7 +21,7 @@
     "local_models": 3,
     "best_local_model": "qwen2.5:0.5b-instruct",
     "best_local_score": 0.8,
-    "horde_status": "DONE"
+    "horde_status": "TIMEOUT"
   },
   "tasks": [
     {
@@ -73,7 +73,7 @@
           "expected": "WORKER_LAB_OK",
           "status": "PASS",
           "output": "WORKER_LAB_OK",
-          "latency_ms": 905,
+          "latency_ms": 1878,
           "eval_count": 6,
           "prompt_eval_count": 38
         },
@@ -84,7 +84,7 @@
           "expected": "391",
           "status": "PASS",
           "output": "391",
-          "latency_ms": 157,
+          "latency_ms": 221,
           "eval_count": 4,
           "prompt_eval_count": 39
         },
@@ -95,7 +95,7 @@
           "expected": "FRUIT",
           "status": "FAIL",
           "output": "VEHICLE",
-          "latency_ms": 178,
+          "latency_ms": 254,
           "eval_count": 4,
           "prompt_eval_count": 45
         },
@@ -106,7 +106,7 @@
           "expected": "ZX-4821",
           "status": "PASS",
           "output": "ZX-4821",
-          "latency_ms": 235,
+          "latency_ms": 349,
           "eval_count": 7,
           "prompt_eval_count": 47
         },
@@ -117,7 +117,7 @@
           "expected": "YES",
           "status": "PASS",
           "output": "YES",
-          "latency_ms": 187,
+          "latency_ms": 238,
           "eval_count": 2,
           "prompt_eval_count": 53
         }
@@ -125,7 +125,7 @@
       "score": 0.8,
       "passed": 4,
       "total": 5,
-      "duration_ms": 1675
+      "duration_ms": 2951
     },
     {
       "engine": "github-actions-ollama",
@@ -144,7 +144,7 @@
           "expected": "WORKER_LAB_OK",
           "status": "PASS",
           "output": "WORKER_LAB_OK\n",
-          "latency_ms": 677,
+          "latency_ms": 1058,
           "eval_count": 8,
           "prompt_eval_count": 38
         },
@@ -155,7 +155,7 @@
           "expected": "391",
           "status": "FAIL",
           "output": "17 * 23 = 391",
-          "latency_ms": 193,
+          "latency_ms": 301,
           "eval_count": 12,
           "prompt_eval_count": 38
         },
@@ -166,7 +166,7 @@
           "expected": "FRUIT",
           "status": "PASS",
           "output": "FRUIT\n",
-          "latency_ms": 107,
+          "latency_ms": 155,
           "eval_count": 4,
           "prompt_eval_count": 43
         },
@@ -177,7 +177,7 @@
           "expected": "ZX-4821",
           "status": "FAIL",
           "output": "Ticket ID: ZX-4821\n",
-          "latency_ms": 190,
+          "latency_ms": 298,
           "eval_count": 11,
           "prompt_eval_count": 46
         },
@@ -188,7 +188,7 @@
           "expected": "YES",
           "status": "FAIL",
           "output": "NO\n",
-          "latency_ms": 103,
+          "latency_ms": 150,
           "eval_count": 3,
           "prompt_eval_count": 52
         }
@@ -196,7 +196,7 @@
       "score": 0.4,
       "passed": 2,
       "total": 5,
-      "duration_ms": 1270
+      "duration_ms": 1963
     },
     {
       "engine": "github-actions-ollama",
@@ -215,7 +215,7 @@
           "expected": "WORKER_LAB_OK",
           "status": "PASS",
           "output": "WORKER_LAB_OK",
-          "latency_ms": 1739,
+          "latency_ms": 2669,
           "eval_count": 6,
           "prompt_eval_count": 50
         },
@@ -226,7 +226,7 @@
           "expected": "391",
           "status": "FAIL",
           "output": "432",
-          "latency_ms": 251,
+          "latency_ms": 372,
           "eval_count": 2,
           "prompt_eval_count": 49
         },
@@ -237,7 +237,7 @@
           "expected": "FRUIT",
           "status": "PASS",
           "output": "FRUIT",
-          "latency_ms": 356,
+          "latency_ms": 559,
           "eval_count": 3,
           "prompt_eval_count": 57
         },
@@ -248,7 +248,7 @@
           "expected": "ZX-4821",
           "status": "PASS",
           "output": "ZX-4821",
-          "latency_ms": 450,
+          "latency_ms": 715,
           "eval_count": 5,
           "prompt_eval_count": 57
         },
@@ -259,7 +259,7 @@
           "expected": "YES",
           "status": "PASS",
           "output": "YES",
-          "latency_ms": 389,
+          "latency_ms": 567,
           "eval_count": 2,
           "prompt_eval_count": 65
         }
@@ -267,7 +267,7 @@
       "score": 0.8,
       "passed": 4,
       "total": 5,
-      "duration_ms": 3185
+      "duration_ms": 4883
     },
     {
       "engine": "ai-horde-anonymous",
@@ -278,192 +278,297 @@
       "api_key_required": false,
       "credential": "anonymous public key",
       "cost_usd": 0,
-      "status": "DONE",
-      "tests": [
-        {
-          "id": "H01",
-          "level": "L0",
-          "expected": "WORKER_LAB_OK",
-          "output": "WORKER_LAB_OK",
-          "status": "PASS"
-        }
-      ],
+      "status": "TIMEOUT",
+      "tests": [],
       "active_threads": 15,
-      "request_id": "26304cbd-1c74-408c-b72c-c090e116d30f",
-      "queue_position": 0,
-      "wait_time": 0,
-      "score": 1,
-      "passed": 1,
-      "total": 1,
-      "duration_ms": 5746
+      "request_id": "e3acfeec-2fa0-4da1-a017-f58d8134fd13",
+      "queue_position": 2,
+      "wait_time": 20,
+      "duration_ms": 125401,
+      "note": "Anonymous queue did not finish inside 120s. This is a capacity signal, not a harness failure."
     }
   ],
   "events": [
     {
-      "ts": "2026-12-31T18:08:03.660Z",
+      "ts": "2027-01-01T18:30:27.779Z",
       "type": "model_start",
       "detail": "qwen2.5:0.5b-instruct",
       "model": "qwen2.5:0.5b-instruct"
     },
     {
-      "ts": "2026-12-31T18:08:04.578Z",
+      "ts": "2027-01-01T18:30:29.668Z",
       "type": "task_result",
       "detail": "qwen2.5:0.5b-instruct T01 PASS",
       "model": "qwen2.5:0.5b-instruct",
       "task_id": "T01"
     },
     {
-      "ts": "2026-12-31T18:08:04.735Z",
+      "ts": "2027-01-01T18:30:29.889Z",
       "type": "task_result",
       "detail": "qwen2.5:0.5b-instruct T02 PASS",
       "model": "qwen2.5:0.5b-instruct",
       "task_id": "T02"
     },
     {
-      "ts": "2026-12-31T18:08:04.913Z",
+      "ts": "2027-01-01T18:30:30.143Z",
       "type": "task_result",
       "detail": "qwen2.5:0.5b-instruct T03 FAIL",
       "model": "qwen2.5:0.5b-instruct",
       "task_id": "T03"
     },
     {
-      "ts": "2026-12-31T18:08:05.148Z",
+      "ts": "2027-01-01T18:30:30.492Z",
       "type": "task_result",
       "detail": "qwen2.5:0.5b-instruct T04 PASS",
       "model": "qwen2.5:0.5b-instruct",
       "task_id": "T04"
     },
     {
-      "ts": "2026-12-31T18:08:05.335Z",
+      "ts": "2027-01-01T18:30:30.730Z",
       "type": "task_result",
       "detail": "qwen2.5:0.5b-instruct T05 PASS",
       "model": "qwen2.5:0.5b-instruct",
       "task_id": "T05"
     },
     {
-      "ts": "2026-12-31T18:08:05.335Z",
+      "ts": "2027-01-01T18:30:30.730Z",
       "type": "model_done",
       "detail": "qwen2.5:0.5b-instruct: 4/5",
       "model": "qwen2.5:0.5b-instruct"
     },
     {
-      "ts": "2026-12-31T18:08:05.335Z",
+      "ts": "2027-01-01T18:30:30.730Z",
       "type": "model_start",
       "detail": "gemma3:270m",
       "model": "gemma3:270m"
     },
     {
-      "ts": "2026-12-31T18:08:06.012Z",
+      "ts": "2027-01-01T18:30:31.789Z",
       "type": "task_result",
       "detail": "gemma3:270m T01 PASS",
       "model": "gemma3:270m",
       "task_id": "T01"
     },
     {
-      "ts": "2026-12-31T18:08:06.205Z",
+      "ts": "2027-01-01T18:30:32.090Z",
       "type": "task_result",
       "detail": "gemma3:270m T02 FAIL",
       "model": "gemma3:270m",
       "task_id": "T02"
     },
     {
-      "ts": "2026-12-31T18:08:06.312Z",
+      "ts": "2027-01-01T18:30:32.245Z",
       "type": "task_result",
       "detail": "gemma3:270m T03 PASS",
       "model": "gemma3:270m",
       "task_id": "T03"
     },
     {
-      "ts": "2026-12-31T18:08:06.502Z",
+      "ts": "2027-01-01T18:30:32.543Z",
       "type": "task_result",
       "detail": "gemma3:270m T04 FAIL",
       "model": "gemma3:270m",
       "task_id": "T04"
     },
     {
-      "ts": "2026-12-31T18:08:06.605Z",
+      "ts": "2027-01-01T18:30:32.693Z",
       "type": "task_result",
       "detail": "gemma3:270m T05 FAIL",
       "model": "gemma3:270m",
       "task_id": "T05"
     },
     {
-      "ts": "2026-12-31T18:08:06.605Z",
+      "ts": "2027-01-01T18:30:32.693Z",
       "type": "model_done",
       "detail": "gemma3:270m: 2/5",
       "model": "gemma3:270m"
     },
     {
-      "ts": "2026-12-31T18:08:06.605Z",
+      "ts": "2027-01-01T18:30:32.693Z",
       "type": "model_start",
       "detail": "llama3.2:1b",
       "model": "llama3.2:1b"
     },
     {
-      "ts": "2026-12-31T18:08:08.344Z",
+      "ts": "2027-01-01T18:30:35.362Z",
       "type": "task_result",
       "detail": "llama3.2:1b T01 PASS",
       "model": "llama3.2:1b",
       "task_id": "T01"
     },
     {
-      "ts": "2026-12-31T18:08:08.595Z",
+      "ts": "2027-01-01T18:30:35.734Z",
       "type": "task_result",
       "detail": "llama3.2:1b T02 FAIL",
       "model": "llama3.2:1b",
       "task_id": "T02"
     },
     {
-      "ts": "2026-12-31T18:08:08.951Z",
+      "ts": "2027-01-01T18:30:36.293Z",
       "type": "task_result",
       "detail": "llama3.2:1b T03 PASS",
       "model": "llama3.2:1b",
       "task_id": "T03"
     },
     {
-      "ts": "2026-12-31T18:08:09.401Z",
+      "ts": "2027-01-01T18:30:37.008Z",
       "type": "task_result",
       "detail": "llama3.2:1b T04 PASS",
       "model": "llama3.2:1b",
       "task_id": "T04"
     },
     {
-      "ts": "2026-12-31T18:08:09.790Z",
+      "ts": "2027-01-01T18:30:37.575Z",
       "type": "task_result",
       "detail": "llama3.2:1b T05 PASS",
       "model": "llama3.2:1b",
       "task_id": "T05"
     },
     {
-      "ts": "2026-12-31T18:08:09.790Z",
+      "ts": "2027-01-01T18:30:37.576Z",
       "type": "model_done",
       "detail": "llama3.2:1b: 4/5",
       "model": "llama3.2:1b"
     },
     {
-      "ts": "2026-12-31T18:08:09.790Z",
+      "ts": "2027-01-01T18:30:37.576Z",
       "type": "horde_discover",
       "detail": "Discovering active anonymous text models"
     },
     {
-      "ts": "2026-12-31T18:08:10.035Z",
+      "ts": "2027-01-01T18:30:37.788Z",
       "type": "horde_model",
       "detail": "google/gemma-4-12B-it · threads=15"
     },
     {
-      "ts": "2026-12-31T18:08:10.363Z",
+      "ts": "2027-01-01T18:30:38.117Z",
       "type": "horde_submit",
-      "detail": "26304cbd-1c74-408c-b72c-c090e116d30f"
+      "detail": "e3acfeec-2fa0-4da1-a017-f58d8134fd13"
     },
     {
-      "ts": "2026-12-31T18:08:15.536Z",
+      "ts": "2027-01-01T18:30:43.382Z",
       "type": "horde_poll",
-      "detail": "done=true queue=0"
+      "detail": "done=false queue=2"
     },
     {
-      "ts": "2026-12-31T18:08:15.536Z",
-      "type": "horde_done",
-      "detail": "google/gemma-4-12B-it · PASS"
+      "ts": "2027-01-01T18:30:48.579Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:30:53.863Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:30:59.047Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:04.246Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:09.407Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:14.576Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:19.788Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:24.995Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:30.164Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:35.397Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:40.575Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:45.829Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:51.013Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:31:56.215Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:01.398Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:06.559Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:11.763Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:16.941Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:22.124Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:27.329Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:32.635Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=3"
+    },
+    {
+      "ts": "2027-01-01T18:32:37.832Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:42.977Z",
+      "type": "horde_poll",
+      "detail": "done=false queue=2"
+    },
+    {
+      "ts": "2027-01-01T18:32:42.977Z",
+      "type": "horde_timeout",
+      "detail": "Anonymous queue did not finish inside 120s. This is a capacity signal, not a harness failure."
     }
   ]
 }
